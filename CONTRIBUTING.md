@@ -10,6 +10,8 @@ Contributions should make reusable, well-scoped skills clearer, safer, or more u
 4. Keep essential instructions in `SKILL.md`; move detailed references into `references/` and link to them directly. Add scripts or assets only when they materially help the task.
 5. Test the skill with representative inputs and verify that its instructions are understandable without repository-specific assumptions.
 
+For activation metadata, follow [Skills: Activation and frontmatter](skills/README.md#activation-and-frontmatter). The `description` is the portable trigger; don't invent top-level fields such as `when_to_use`, `languages`, or `frameworks`.
+
 ## Validate
 
 Install the official [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref) tool, then validate the skill directory:

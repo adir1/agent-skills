@@ -39,6 +39,7 @@ CONTRIBUTING.md
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the skill structure, validation, and review expectations. Start from the neutral [skill template](templates/SKILL.md.template), then create a directory under `skills/` whose name matches the skill's `name` frontmatter.
+For portable activation guidance, see [Skills](skills/README.md#activation-and-frontmatter).
 
 ## License
 

@@ -8,6 +8,14 @@ This repository uses the open Agent Skills format: `skills/<skill-name>/SKILL.md
 
 For portability, keep `skills/` as the editable source of truth. If a host later needs plugins, marketplace metadata, or another package layout, generate or check those adapters from the canonical files instead of editing duplicate `SKILL.md` copies.
 
+## Activation and frontmatter
+
+The specification's standard frontmatter fields are `name`, `description`, `license`, `compatibility`, and `metadata`; `name` and `description` are required. `allowed-tools` is experimental, with support varying by host. The `description` is the primary portable activation signal: describe the task or capabilities, when the skill applies, and precise triggers. Include language or framework keywords only when they help distinguish applicability, and include important non-use boundaries where possible. GitHub's [current creator guide](https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/) likewise recommends defining one job and when it applies.
+
+Use body headings such as **When to use**, **Workflow**, and **Boundaries** for detail, but do not rely on body-only triggers: hosts may match against metadata before loading the body. `compatibility` describes actual environment requirements—such as required tools, runtimes, or network access—not merely a preferred language or framework. Custom `metadata` can hold extra tags, but hosts may ignore it; do not rely on it for invocation.
+
+Do not invent standard top-level fields such as `when_to_use`, `languages`, or `frameworks`. Host-specific configuration such as Cursor's `paths` filters is not portable Agent Skills metadata and should remain separate from the canonical skill.
+
 ## Install and update
 
 ### GitHub CLI: recommended for reviewed, pinned installs
@@ -61,5 +69,5 @@ The MCP Skills extension provides a protocol for MCP servers to list and serve s
 - [GitHub CLI: `gh skill`](https://cli.github.com/manual/gh_skill) — current command reference.
 - [Manage agent skills with GitHub CLI](https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli/) — published 2026-04-16; preview, host and scope selection, tags/commit pins, and provenance.
 - [Vercel Skills CLI](https://github.com/vercel-labs/skills) and [skills.sh](https://skills.sh/) — installer and community discovery directory; accessed 2026-12-01.
-- [Build once, run on any agent: A practical guide to agent skills](https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/) — published 2026-11-12; canonical source and client packaging.
+- [Build once, run on any agent: A practical guide to agent skills](https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/) — published 2026-11-12; focused skill purpose, activation, and client packaging.
 - [MCP Skills overview](https://modelcontextprotocol.io/extensions/skills/overview) — SEP-2640 status and implementation coverage; accessed 2026-12-01.
