@@ -24,6 +24,18 @@ npx skills add adir1/agent-skills --skill <skill-name>
 
 It installs into the current project by default; add `-g` for a user-level install. See [distribution guidance](docs/distribution.md) for update and reproducibility tradeoffs.
 
+### Invoke a skill
+
+After a skill is installed and available to your agent, you can explicitly select it using that host's syntax:
+
+```text
+GitHub Copilot CLI: Use the /<skill-name> skill to ...
+Claude Code:        /<skill-name> ...  (plugin skills: /<plugin-name>:<skill-name>)
+Codex CLI or IDE:   $<skill-name> ...  (or use /skills to select one)
+```
+
+These are host-specific invocation forms, not part of the Agent Skills specification; the skill must be installed and discovered by that host. The `description` remains important because hosts also use it to decide when to activate a skill automatically. See the official [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), [Claude Code](https://code.claude.com/docs/en/skills), and [Codex](https://developers.openai.com/codex/skills) skill guides.
+
 ## Repository layout
 
 ```text
